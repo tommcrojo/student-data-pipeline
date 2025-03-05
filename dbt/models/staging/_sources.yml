@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw student data files (comma-separated CSV)
+    tables:
+      - name: oficial_students
+        description: Official students from CSV file
+        meta:
+          file_format: csv
+          delimiter: comma
+          
+      - name: esi_students
+        description: ESI students from CSV
+        meta:
+          file_format: csv
+          delimiter: comma
+          
+      - name: titp_students
+        description: Título Propio students from CSV
+        meta:
+          file_format: csv
+          delimiter: comma
