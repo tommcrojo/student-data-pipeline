@@ -1,0 +1,7 @@
+student_data_pipeline:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: /opt/airflow/data/student_data.duckdb
+      threads: 4
