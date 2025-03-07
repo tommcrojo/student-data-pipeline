@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: dim_students
+    description: "Final student dimension table with all student data from official, ESI, and título propio sources"
+    columns:
+      - name: dni_pasaporte_alumno
+        description: "Student ID/Passport number"
+        tests:
+          - not_null
+          - unique
+          
+      - name: nip_alumno
+        description: "Student NIP number"
+        tests:
+          - not_null
+          
+      - name: nombre_completo
+        description: "Student full name"
+        tests:
+          - not_null
+          
+      - name: edad
+        description: "Student age (calculated)"
+        tests:
+          - not_null
+          
+      - name: ano_academico
+        description: "Academic year"
+        tests:
+          - not_null
+          
+      - name: creditos_matriculados
+        description: "Credits enrolled"
+        
+      - name: es_oficial
+        description: "Flag indicating if student is from official program"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [true, false]
+              
+      - name: es_esi
+        description: "Flag indicating if student is from ESI program"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [true, false]
+              
+      - name: es_titulopropio
+        description: "Flag indicating if student is from título propio program"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [true, false]
