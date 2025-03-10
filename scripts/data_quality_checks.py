@@ -37,9 +37,9 @@ def check_single_file(file_path, source_name):
         if len(lines) < 2:
             raise ValueError(f"{source_name} file has no data rows: {file_path}")
         
-        # Check for comma delimiter
-        if ',' not in lines[0]:
-            raise ValueError(f"{source_name} file doesn't appear to be comma-delimited: {file_path}")
+        # Check for semicolon delimiter
+        if ';' not in lines[0]:
+            raise ValueError(f"{source_name} file doesn't appear to be semicolon-delimited: {file_path}")
     
     logger.info(f"✓ {source_name} file validated: {file_size} bytes, {len(lines)} rows")
     return True

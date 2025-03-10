@@ -8,16 +8,16 @@ sources:
         description: Official students from CSV file
         meta:
           file_format: csv
-          delimiter: comma
+          delimiter: semicolon
           
       - name: esi_students
         description: ESI students from CSV
         meta:
           file_format: csv
-          delimiter: comma
+          delimiter: semicolon
           
       - name: titp_students
         description: Título Propio students from CSV
         meta:
           file_format: csv
-          delimiter: comma
+          delimiter: semicolon

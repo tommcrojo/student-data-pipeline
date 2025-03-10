@@ -35,19 +35,19 @@ dag = DAG(
 def check_oficial_file():
     """Check official students file"""
     import data_quality_checks
-    file_path = '/opt/airflow/data/raw/official_student_data_raw.csv'
+    file_path = '/opt/airflow/data/raw/official_student_raw.csv'
     return data_quality_checks.check_single_file(file_path, 'Official')
 
 def check_esi_file():
     """Check ESI students file"""
     import data_quality_checks
-    file_path = '/opt/airflow/data/raw/esi_student_data_raw.csv'
+    file_path = '/opt/airflow/data/raw/esi_student_raw.csv'
     return data_quality_checks.check_single_file(file_path, 'ESI')
 
 def check_titp_file():
     """Check TitP students file"""
     import data_quality_checks
-    file_path = '/opt/airflow/data/raw/titp_student_data_raw.csv'
+    file_path = '/opt/airflow/data/raw/titp_student_raw.csv'
     return data_quality_checks.check_single_file(file_path, 'TitP')
 
 def notify_failure(context):

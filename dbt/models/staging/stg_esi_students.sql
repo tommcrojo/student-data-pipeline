@@ -1,7 +1,7 @@
 WITH raw_data AS (
     SELECT * FROM read_csv_auto(
         '/opt/airflow/data/raw/esi_student_raw.csv',
-        delim=',',
+        delim=';',
         header=true,
         ignore_errors=true
     )
