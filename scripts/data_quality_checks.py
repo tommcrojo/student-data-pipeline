@@ -1,38 +1,65 @@
-"""Data quality checks for the pipeline"""
+"""Data quality checks for the pipeline - optimized for parallel execution"""
 import logging
 import os
 
 logger = logging.getLogger(__name__)
 
+def check_single_file(file_path, source_name):
+    """
+    Check if a single data file exists and is valid
+    
+    Args:
+        file_path: Path to the CSV file
+        source_name: Name of the source (for logging)
+    
+    Returns:
+        bool: True if file passes all checks
+        
+    Raises:
+        FileNotFoundError: If file doesn't exist
+        ValueError: If file validation fails
+    """
+    logger.info(f"Checking {source_name} data file...")
+    
+    # Check file exists
+    if not os.path.exists(file_path):
+        raise FileNotFoundError(f"Missing {source_name} file: {file_path}")
+    
+    # Check file is not empty
+    file_size = os.path.getsize(file_path)
+    if file_size == 0:
+        raise ValueError(f"{source_name} file is empty: {file_path}")
+    
+    # Check file has header + at least one data row
+    with open(file_path, 'r', encoding='utf-8') as f:
+        lines = f.readlines()
+        
+        if len(lines) < 2:
+            raise ValueError(f"{source_name} file has no data rows: {file_path}")
+        
+        # Check for comma delimiter
+        if ',' not in lines[0]:
+            raise ValueError(f"{source_name} file doesn't appear to be comma-delimited: {file_path}")
+    
+    logger.info(f"✓ {source_name} file validated: {file_size} bytes, {len(lines)} rows")
+    return True
+
+
 def run_raw_data_checks():
-    """Check if raw data files exist and are valid"""
-    logger.info("Running data quality checks...")
+    """
+    Legacy function - check all files sequentially
+    Kept for backward compatibility
+    """
+    logger.info("Running sequential data quality checks...")
     
-    files = [
-        '/opt/airflow/data/raw/official_student_raw.csv',
-        '/opt/airflow/data/raw/esi_student_raw.csv',
-        '/opt/airflow/data/raw/titp_student_raw.csv'
-    ]
+    files = {
+        '/opt/airflow/data/raw/official_student_raw.csv': 'Official',
+        '/opt/airflow/data/raw/esi_student_raw.csv': 'ESI',
+        '/opt/airflow/data/raw/titp_student_raw.csv': 'TitP'
+    }
     
-    for file_path in files:
-        if not os.path.exists(file_path):
-            raise FileNotFoundError(f"Missing required file: {file_path}")
-        
-        file_size = os.path.getsize(file_path)
-        if file_size == 0:
-            raise ValueError(f"File is empty: {file_path}")
-        
-        # Check if file has at least 2 lines (header + data)
-        with open(file_path, 'r', encoding='utf-8') as f:
-            lines = f.readlines()
-            if len(lines) < 2:
-                raise ValueError(f"File has no data rows: {file_path}")
-            
-            # Check for comma delimiter
-            if ',' not in lines[0]:
-                raise ValueError(f"File doesn't appear to be comma-delimited: {file_path}")
-        
-        logger.info(f"✓ Validated {os.path.basename(file_path)} ({file_size} bytes, {len(lines)} rows)")
+    for file_path, source_name in files.items():
+        check_single_file(file_path, source_name)
     
     logger.info("All data quality checks passed!")
     return True
