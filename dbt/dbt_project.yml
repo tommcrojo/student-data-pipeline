@@ -25,3 +25,11 @@ models:
     marts:
       +materialized: table
       +schema: marts
+
+seeds:
+  student_data_pipeline:
+    +quote_columns: false
+    country_continent_mapping:
+      +column_types:
+        country: varchar
+        continent: varchar
