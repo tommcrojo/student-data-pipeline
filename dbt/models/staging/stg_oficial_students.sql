@@ -21,6 +21,7 @@ cleaned AS (
         "Nombre alumno" || ' ' || "Apellidos (juntos)" AS nombre_completo,
         "Sexo alumno" AS sexo_alumno,
         "Edad" AS edad,
+        NULL AS fecha_nacimiento,
         
         -- Contact Info
         "Correo elec alumno" AS correo_electronico_alumno,
@@ -45,7 +46,7 @@ cleaned AS (
         TRY_CAST("Año acceso" AS INTEGER) AS ano_acceso,
         "DESCRIPCIÓN ESTUDIO" AS descripcion_estudio,
         "CÓDIGO ESTUDIO" AS codigo_estudio,
-        " DESCRIPTOR AGRUPADO" AS descriptor_agrupado,
+        "DESCRIPTOR AGRUPADO" AS descriptor_agrupado,
         "Tipo estudio" AS tipo_estudio,
         "Rama conocimiento" AS rama_conocimiento,
         TRY_CAST("Plan código" AS INTEGER) AS plan_codigo,
