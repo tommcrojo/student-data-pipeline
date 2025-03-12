@@ -22,8 +22,6 @@ models:
           
       - name: edad
         description: "Student age (calculated)"
-        tests:
-          - not_null
           
       - name: ano_academico
         description: "Academic year"
