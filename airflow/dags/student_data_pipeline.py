@@ -15,7 +15,7 @@ default_args = {
     'start_date': datetime(2024, 1, 1),
     'email_on_failure': False,
     'email_on_retry': False,
-    'retries': 2,
+    'retries': 1,
     'retry_delay': timedelta(minutes=5),
 }
 
@@ -88,7 +88,7 @@ check_titp = PythonOperator(
 # Load seed data (country-continent mapping)
 dbt_seed = BashOperator(
     task_id='dbt_seed',
-    bash_command='cd /opt/airflow/dbt && dbt seed --profiles-dir .',
+    bash_command='cd /opt/airflow/dbt && dbt seed --profiles-dir . 2>&1',
     dag=dag,
 )
 
@@ -171,11 +171,11 @@ start >> [check_oficial, check_esi, check_titp]
 # Phase 2: Load seed data after all checks pass
 [check_oficial, check_esi, check_titp] >> dbt_seed
 
-# Phase 3: Parallel staging transformations - each source independent
-dbt_seed >> [dbt_run_oficial, dbt_run_esi, dbt_run_titp]
+# Phase 3: Staging transformation - duckdb has a "single-writer" limitation
+dbt_seed >> dbt_run_oficial >> dbt_run_esi >> dbt_run_titp
 
 # Phase 4: Synchronization point before testing
-[dbt_run_oficial, dbt_run_esi, dbt_run_titp] >> staging_complete
+dbt_run_titp >> staging_complete
 
 # Phase 5: Test all staging models together
 staging_complete >> dbt_test_staging
