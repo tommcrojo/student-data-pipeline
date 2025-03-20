@@ -4,19 +4,19 @@ sources:
   - name: raw
     description: Raw student data files (comma-separated CSV)
     tables:
-      - name: oficial_students
+      - name: oficial_student_raw
         description: Official students from CSV file
         meta:
           file_format: csv
           delimiter: semicolon
           
-      - name: esi_students
+      - name: esi_students_raw
         description: ESI students from CSV
         meta:
           file_format: csv
           delimiter: semicolon
           
-      - name: titp_students
+      - name: titp_students_raw
         description: Título Propio students from CSV
         meta:
           file_format: csv

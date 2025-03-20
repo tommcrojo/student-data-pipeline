@@ -51,7 +51,7 @@ cleaned AS (
         "Rama conocimiento" AS rama_conocimiento,
         TRY_CAST("Plan código" AS INTEGER) AS plan_codigo,
         "Plan desc." AS descripcion_plan,
-        
+
         -- Enrollment Details
         CASE 
             WHEN "NUEVO INGRESO?" = 'NUEVO INGRESO' THEN true 
@@ -66,10 +66,7 @@ cleaned AS (
         "Turno" AS turno,
         
         -- Financial Info
-        TRY_CAST(
-            REPLACE(REPLACE("Importe académico", '.', ''), ',', '.') 
-            AS DOUBLE
-        ) AS importe_academico,
+        TRY_CAST(REPLACE("Importe académico", ',', '.') AS DOUBLE) AS importe_academico,
         TRY_CAST(REPLACE("Importe admin", ',', '.') AS DOUBLE) AS importe_administrativo,
         TRY_CAST(REPLACE("Importe opc", ',', '.') AS DOUBLE) AS importe_opcional,
         "Clase liquidación" AS clase_liquidacion,

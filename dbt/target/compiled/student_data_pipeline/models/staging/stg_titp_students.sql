@@ -51,6 +51,9 @@ cleaned AS (
         NULL AS rama_conocimiento,
         NULL AS plan_codigo,
         NULL AS descripcion_plan,
+        FALSE AS es_oficial,
+        FALSE AS es_esi,
+        TRUE AS es_titulopropio,    
         
         -- Enrollment Details
         NULL AS nuevo_ingreso,

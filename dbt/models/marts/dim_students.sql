@@ -14,6 +14,11 @@ WITH final AS (
         -- Identifiers
         dni_pasaporte_alumno,
         nip_alumno,
+            {{ dbt_utils.generate_surrogate_key([
+            'dni_pasaporte_alumno', 
+            'ano_academico',
+            'descripcion_plan'
+            ]) }} AS enrollment_id,
         
         -- Personal Info
         nombre_completo,
