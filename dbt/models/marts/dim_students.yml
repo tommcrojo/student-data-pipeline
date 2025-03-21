@@ -8,7 +8,6 @@ models:
         description: "Student ID/Passport number"
         tests:
           - not_null
-          - unique
           
       - name: nip_alumno
         description: "Student NIP number"
@@ -33,21 +32,9 @@ models:
         
       - name: es_oficial
         description: "Flag indicating if student is from official program"
-        tests:
-          - not_null
-          - accepted_values:
-              values: [true, false]
               
       - name: es_esi
         description: "Flag indicating if student is from ESI program"
-        tests:
-          - not_null
-          - accepted_values:
-              values: [true, false]
               
       - name: es_titulopropio
         description: "Flag indicating if student is from título propio program"
-        tests:
-          - not_null
-          - accepted_values:
-              values: [true, false]

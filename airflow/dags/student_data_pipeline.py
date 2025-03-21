@@ -184,7 +184,7 @@ staging_complete >> dbt_test_staging
 dbt_test_staging >> dbt_run_intermediate >> dbt_run_marts >> dbt_test_marts
 
 # Phase 7: Documentation and notification
-dbt_test_marts >> dbt_docs >> success >> end
+dbt_test_marts >> dbt_docs >> end
 
 # Add failure callbacks to all tasks
 for task in dag.tasks:

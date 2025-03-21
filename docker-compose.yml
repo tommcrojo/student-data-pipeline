@@ -74,6 +74,7 @@ services:
       - |
         mkdir -p /sources/logs /sources/dags /sources/plugins
         chown -R "${AIRFLOW_UID}:0" /sources/{logs,dags,plugins}
+        cd /opt/airflow/dbt && dbt deps --profiles-dir .
         exec /entrypoint airflow version
     environment:
       <<: *airflow-common-env
