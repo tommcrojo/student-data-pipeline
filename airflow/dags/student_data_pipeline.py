@@ -152,13 +152,6 @@ dbt_docs = BashOperator(
     dag=dag,
 )
 
-# Success notification
-success = PythonOperator(
-    task_id='success_notification',
-    python_callable=notify_success,
-    dag=dag,
-)
-
 end = DummyOperator(task_id='end', dag=dag)
 
 # ============================================================================
