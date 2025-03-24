@@ -1,4 +1,11 @@
+"""DAG de Airflow para pipeline ETL de datos de estudiantes.
+
+Este pipeline procesa datos de estudiantes de tres fuentes (oficial, ESI, título propio)
+y los combina en una tabla de dimensión analítica usando dbt.
+"""
+
 from datetime import datetime, timedelta
+from typing import Any, Dict
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 from airflow.operators.bash import BashOperator
@@ -32,31 +39,51 @@ dag = DAG(
 # HELPER FUNCTIONS
 # ============================================================================
 
-def check_oficial_file():
-    """Check official students file"""
+def check_oficial_file() -> bool:
+    """Verifica que el archivo de estudiantes oficiales existe y es válido.
+
+    Returns:
+        bool: True si el archivo pasa las validaciones.
+    """
     import data_quality_checks
     file_path = '/opt/airflow/data/raw/official_student_raw.csv'
     return data_quality_checks.check_single_file(file_path, 'Official')
 
-def check_esi_file():
-    """Check ESI students file"""
+def check_esi_file() -> bool:
+    """Verifica que el archivo de estudiantes ESI existe y es válido.
+
+    Returns:
+        bool: True si el archivo pasa las validaciones.
+    """
     import data_quality_checks
     file_path = '/opt/airflow/data/raw/esi_student_raw.csv'
     return data_quality_checks.check_single_file(file_path, 'ESI')
 
-def check_titp_file():
-    """Check TitP students file"""
+def check_titp_file() -> bool:
+    """Verifica que el archivo de estudiantes de título propio existe y es válido.
+
+    Returns:
+        bool: True si el archivo pasa las validaciones.
+    """
     import data_quality_checks
     file_path = '/opt/airflow/data/raw/titp_student_raw.csv'
     return data_quality_checks.check_single_file(file_path, 'TitP')
 
-def notify_failure(context):
-    """Send failure notification"""
+def notify_failure(context: Dict[str, Any]) -> None:
+    """Envía notificación de fallo del pipeline.
+
+    Args:
+        context: Contexto de Airflow con información de la tarea fallida.
+    """
     import notifications
     return notifications.send_failure_alert(context)
 
-def notify_success(context):
-    """Send success notification"""
+def notify_success(context: Dict[str, Any]) -> None:
+    """Envía notificación de éxito del pipeline.
+
+    Args:
+        context: Contexto de Airflow con información de la tarea exitosa.
+    """
     import notifications
     return notifications.send_success_alert(context)
 
