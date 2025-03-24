@@ -1,10 +1,11 @@
 """Data quality checks for the pipeline - optimized for parallel execution"""
 import logging
 import os
+from typing import Dict
 
 logger = logging.getLogger(__name__)
 
-def check_single_file(file_path, source_name):
+def check_single_file(file_path: str, source_name: str) -> bool:
     """
     Check if a single data file exists and is valid
     
@@ -45,21 +46,24 @@ def check_single_file(file_path, source_name):
     return True
 
 
-def run_raw_data_checks():
+def run_raw_data_checks() -> bool:
     """
     Legacy function - check all files sequentially
     Kept for backward compatibility
+
+    Returns:
+        bool: True if all checks pass
     """
     logger.info("Running sequential data quality checks...")
-    
-    files = {
+
+    files: Dict[str, str] = {
         '/opt/airflow/data/raw/official_student_raw.csv': 'Official',
         '/opt/airflow/data/raw/esi_student_raw.csv': 'ESI',
         '/opt/airflow/data/raw/titp_student_raw.csv': 'TitP'
     }
-    
+
     for file_path, source_name in files.items():
         check_single_file(file_path, source_name)
-    
+
     logger.info("All data quality checks passed!")
     return True
