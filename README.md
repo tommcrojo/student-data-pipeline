@@ -210,7 +210,7 @@ student-etl-pipeline/
 
 ### SLA y Performance
 
-- **Duración típica**: ~5-8 minutos (con 125k registros totales)
+- **Duración típica**: ~5 minutos (con 125k registros totales)
 - **Schedule**: `@daily` (1:00 AM UTC)
 - **Retries**: 1 con delay de 5 minutos
 - **Paralelismo**: 3 tasks concurrentes en fase de quality checks
