@@ -67,7 +67,6 @@ Este proyecto implementa un pipeline de datos modular y escalable que:
 5. **Marts**: Tabla dimensional final con índices optimizados y tests de calidad
 6. **Storage**: DuckDB como data warehouse analítico
 
-[PLACEHOLDER: Insertar Diagrama de Flujo de Datos o Captura de Pantalla]
 
 ## 🛠️ Tech Stack
 
@@ -94,8 +93,8 @@ Este proyecto implementa un pipeline de datos modular y escalable que:
 1. Clonar el repositorio:
 
 ```bash
-git clone https://github.com/tommcrojo/student-etl-pipeline.git
-cd student-etl-pipeline
+git clone https://github.com/tomcrojo/student-data-pipeline.git
+cd student-data-pipeline
 ```
 
 2. Crear archivo `.env` (opcional):
@@ -266,4 +265,4 @@ Este proyecto está licenciado bajo la licencia MIT. Ver el archivo `LICENSE` pa
 ## 👤 Autor
 
 **Tomás Campoy Rojo**
-- GitHub: [@tommcrojo](https://github.com/tommcrojo)
+- GitHub: [@tomcrojo](https://github.com/tomcrojo)
