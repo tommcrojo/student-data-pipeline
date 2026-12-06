@@ -266,3 +266,4 @@ Este proyecto está licenciado bajo la licencia MIT. Ver el archivo `LICENSE` pa
 
 **Tomás Campoy Rojo**
 - GitHub: [@tomcrojo](https://github.com/tomcrojo)
+- Web: [tomcrojo.com](https://tomcrojo.com)
